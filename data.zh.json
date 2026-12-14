@@ -61,8 +61,8 @@
     "imageAlt": "Illustrative flexible packaging products and rotogravure machinery"
   },
   "products": {
-    "eyebrow": "Our products",
-    "title": "Comprehensive Packaging Portfolio",
+    "eyebrow": "核心产品",
+    "title": "我们的包装解决方案",
     "items": [
       {
         "title": "Printed films",
@@ -157,8 +157,8 @@
     ]
   },
   "technology": {
-    "eyebrow": "Production technology",
-    "title": "Advanced Processes for High-Quality Packaging",
+    "eyebrow": "先进设备",
+    "title": "生产技术与设备",
     "items": [
       {
         "title": "凹版精密印刷",
@@ -188,8 +188,8 @@
     ]
   },
   "labels": {
-    "eyebrow": "A complete label portfolio",
-    "title": "Self-Adhesive Label Solutions",
+    "eyebrow": "标签与保护膜",
+    "title": "专业标签与保护膜方案",
     "intro": "",
     "items": [
       {
@@ -219,8 +219,8 @@
     ]
   },
   "industries": {
-    "eyebrow": "Markets & applications",
-    "title": "Packaging for Every Industry",
+    "eyebrow": "服务领域",
+    "title": "应用行业",
     "intro": "",
     "items": [
       {
@@ -250,8 +250,8 @@
     ]
   },
   "quality": {
-    "eyebrow": "Technical evaluation",
-    "title": "Quality from Material to Finished Pack",
+    "eyebrow": "品质标准",
+    "title": "严格品质保证",
     "intro": "",
     "items": [
       {
@@ -281,21 +281,21 @@
     ]
   },
   "about": {
-    "eyebrow": "关于 AMANI",
-    "title": "您的国际包装供应链合作伙伴",
-    "intro": "Beijing Amani Import & Export Co., Ltd. brings together flexible packaging products and international sourcing solutions. Our approach starts with understanding the application, selecting suitable materials and coordinating supply to meet agreed technical and commercial requirements.",
+    "eyebrow": "关于我们",
+    "title": "您值得信赖的国际包装供应伙伴",
+    "intro": "北京阿玛尼进出口有限公司致力于为全球食品、饮料、医药及工业市场提供高性能软包装材料与定制化印刷解决方案。",
     "items": [
       {
-        "title": "Custom development",
-        "description": "Discuss artwork, dimensions, material structure and samples before ordering."
+        "title": "专业软包装出口",
+        "description": "深耕国际贸易，为全球品牌提供稳定的包装材料供应与出口物流服务。"
       },
       {
-        "title": "Commercial coordination",
-        "description": "Align order quantities, lead times, packing and shipment requirements."
+        "title": "定制化印刷与结构",
+        "description": "支持多色凹版印刷、多层高阻隔复合及各类规格定制，满足不同产品需求。"
       },
       {
-        "title": "Responsible material choices",
-        "description": "Explore downgauging, mono-material structures and waste reduction where technically feasible; recyclability depends on local systems."
+        "title": "严格品质管控",
+        "description": "每批产品出货前均经过尺寸、热封强度与印刷套准检测，确保品质稳定可靠。"
       }
     ]
   },
@@ -395,9 +395,9 @@
     }
   ],
   "contact": {
-    "eyebrow": "Let's package your success",
-    "title": "Request a Quote / Contact Us",
-    "subtitle": "Share your requirements and our export team will respond within 24 hours.",
+    "eyebrow": "携手共创包装价值",
+    "title": "获取报价 / 联系我们",
+    "subtitle": "请提交您的需求，我们的外贸团队将在24小时内与您联系。",
     "submitText": "Send Inquiry",
     "fields": {
       "nameLabel": "Your Name",
