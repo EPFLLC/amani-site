@@ -44,16 +44,55 @@ document.addEventListener('DOMContentLoaded', async () => {
         const navList = document.querySelector('nav ul');
         if (navList && Array.isArray(data.nav)) {
             navList.innerHTML = data.nav.map((item, idx) => `
-                <li><a href="${item.href}"${idx === 0 ? ' aria-current="page"' : ''}>${item.label}${item.hasDropdown ? `<svg class="c" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>` : ''}</a></li>
+                <li><a href="${item.href}"${idx === 0 ? ' aria-current="page"' : ''}>${item.label}${item.hasDropdown ? `<i data-lucide="chevron-down" class="c" aria-hidden="true"></i>` : ''}</a></li>
             `).join('');
         }
 
         const quoteBtn = document.querySelector('nav .quote');
-        if (quoteBtn && data.ctaQuote) {
-            const svg = quoteBtn.querySelector('svg');
-            quoteBtn.textContent = '';
-            if (svg) quoteBtn.appendChild(svg);
-            quoteBtn.append(data.ctaQuote);
+        if (quoteBtn) {
+            const email = data.brand?.email || '';
+            if (email) quoteBtn.href = `mailto:${email}`;
+            if (data.ctaQuote) {
+                const svg = quoteBtn.querySelector('svg, i');
+                quoteBtn.textContent = '';
+                if (svg) quoteBtn.appendChild(svg);
+                quoteBtn.append(data.ctaQuote);
+            }
+            if (data.brand?.wechatQr && !quoteBtn.parentElement.classList.contains('quote-wrap')) {
+                const wrap = document.createElement('div');
+                wrap.className = 'quote-wrap';
+                quoteBtn.parentNode.insertBefore(wrap, quoteBtn);
+                wrap.appendChild(quoteBtn);
+
+                const tip = document.createElement('div');
+                tip.className = 'quote-tooltip';
+                tip.innerHTML = `
+                    <img src="${data.brand.wechatQr}" alt="WeChat QR Code">
+                    <a class="quote-mail" href="mailto:${email}">
+                        <i data-lucide="mail" class="i" aria-hidden="true"></i>Email Us
+                    </a>
+                `;
+                wrap.appendChild(tip);
+
+                quoteBtn.addEventListener('click', (e) => {
+                    if (window.innerWidth >= 768) {
+                        e.preventDefault();
+                        wrap.classList.toggle('open');
+                    }
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!wrap.contains(e.target)) {
+                        wrap.classList.remove('open');
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        wrap.classList.remove('open');
+                    }
+                });
+            }
         }
 
         // Hero
@@ -94,13 +133,29 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (featsList && Array.isArray(data.features)) {
             featsList.innerHTML = data.features.map(feat => `
                 <li>
-                    ${feat.icon}
+                    <i data-lucide="${feat.icon}" class="f" aria-hidden="true"></i>
                     <div>
                         <strong>${feat.title}</strong>
                         <span>${feat.subtitle}</span>
                     </div>
                 </li>
             `).join('');
+        }
+
+        // About
+        if (data.about) {
+            const aboutEyebrow = document.querySelector('.about .eyebrow');
+            if (aboutEyebrow && data.about.eyebrow) aboutEyebrow.textContent = data.about.eyebrow;
+            const aboutTitle = document.querySelector('.about h2');
+            if (aboutTitle && data.about.title) aboutTitle.textContent = data.about.title;
+            const aboutDesc = document.querySelector('.about .about-desc');
+            if (aboutDesc && data.about.description) aboutDesc.textContent = data.about.description;
+            const aboutStats = document.querySelector('.about-stats');
+            if (aboutStats && Array.isArray(data.about.stats)) {
+                aboutStats.innerHTML = data.about.stats.map(s => `
+                    <li><strong>${s.value}</strong><span>${s.label}</span></li>
+                `).join('');
+            }
         }
 
         // Solutions
@@ -114,12 +169,30 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <li>
                     <a class="card" href="${item.href}">
                         <img src="${item.image}" alt="" width="219" height="133">
-                        <span>${item.title}<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M4 12h16m-6-6 6 6-6 6" />
-                        </svg></span>
+                        <span>${item.title}<i data-lucide="arrow-right" class="i" aria-hidden="true"></i></span>
                     </a>
                 </li>
             `).join('');
+        }
+
+        // Industries
+        if (data.industries) {
+            const indTitle = document.querySelector('.industries h2');
+            if (indTitle && data.industries.title) indTitle.textContent = data.industries.title;
+            const indGrid = document.querySelector('.ind-grid');
+            if (indGrid && Array.isArray(data.industries.items)) {
+                indGrid.innerHTML = data.industries.items.map(item => `
+                    <li>
+                        <i data-lucide="${item.icon}" class="f" aria-hidden="true"></i>
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                    </li>
+                `).join('');
+            }
+        }
+
+        if (window.lucide) {
+            lucide.createIcons();
         }
 
         // Banner
@@ -143,9 +216,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 .join('');
             const email = data.brand?.email || '';
             const phone = data.brand?.phone || '';
+            const mobile = data.brand?.mobile || '';
+            const vertLogo = data.brand?.vertLogo || '';
             footerEl.innerHTML = `
                 <div class="footer-grid">
                     <div class="footer-col">
+                        ${vertLogo ? `<img class="footer-logo" src="${vertLogo}" alt="${data.footer.company || 'Amani'}">` : ''}
                         <h3>${data.footer.company || ''}</h3>
                         <p>${data.footer.tagline || ''}</p>
                     </div>
@@ -158,6 +234,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <ul>
                             ${email ? `<li><a href="mailto:${email}">${email}</a></li>` : ''}
                             ${phone ? `<li><a href="tel:${phone.replace(/\s+/g, '')}">${phone}</a></li>` : ''}
+                            ${mobile ? `<li><a href="tel:${mobile.replace(/\s+/g, '')}">${mobile}</a></li>` : ''}
                             ${data.footer.address ? `<li>${data.footer.address}</li>` : ''}
                         </ul>
                     </div>

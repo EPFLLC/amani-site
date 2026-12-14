@@ -1,9 +1,9 @@
         :root {
-            --navy: #0b3266;
+            --navy: #5eaadc;
             --ink: #0b1b3a;
             --red: #d71f2b;
             --muted: #4a5875;
-            --pad: max(20px, calc((100% - 1380px)/2))
+            --pad: clamp(20px, 3vw, 48px)
         }
 
         * {
@@ -188,9 +188,9 @@
 
         .hero {
             position: relative;
-            background: linear-gradient(90deg, #0a2147, #123766 45%, #1b4576);
+            background: linear-gradient(90deg, #3a85b8, #5eaadc 50%, #7bc0eb);
             color: #fff;
-            min-height: 348px;
+            min-height: clamp(420px, 52vh, 560px);
             display: flex;
             align-items: center;
             overflow: hidden
@@ -198,19 +198,19 @@
 
         .hero .art {
             position: absolute;
-            right: max(0px, calc((100% - 1536px)/2));
+            right: 0;
             top: 0;
             height: 100%;
-            width: 60%;
+            width: 55%;
             object-fit: cover;
-            object-position: left center;
+            object-position: center;
             -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
             mask-image: linear-gradient(90deg, transparent, #000 14%)
         }
 
         .copy {
             position: relative;
-            padding: 36px var(--pad);
+            padding: 64px var(--pad);
             width: 100%
         }
 
@@ -277,28 +277,39 @@
         .feats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            padding: 14px var(--pad)
+            gap: 20px;
+            padding: 32px var(--pad);
+            background: #fff
         }
 
         .feats li {
             display: flex;
-            justify-content: center;
             align-items: center;
-            gap: 20px
+            gap: 16px;
+            padding: 20px 22px;
+            background: #f8fafd;
+            border: 1px solid #e6ebf2;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(11, 27, 58, .04);
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease
         }
 
-        .feats li+li {
-            border-left: 1px solid #d5dae3
+        .feats li:hover {
+            transform: translateY(-4px);
+            border-color: rgba(11, 50, 102, .25);
+            box-shadow: 0 10px 24px rgba(11, 27, 58, .09)
         }
 
         .feats strong {
             display: block;
-            font-size: 18px
+            font-size: 16px;
+            color: var(--ink);
+            margin-bottom: 2px
         }
 
         .feats span {
             color: var(--muted);
-            font-size: 15px
+            font-size: 14px
         }
 
         .solutions {
@@ -322,42 +333,91 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 20px
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px
         }
 
         .card {
-            display: block;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
             background: #fff;
-            border-radius: 6px;
+            border: 1px solid #dce3ed;
+            border-radius: 0;
             overflow: hidden;
-            box-shadow: 0 2px 10px #0b1b3a1a;
-            transition: transform .2s, box-shadow .2s
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #111826;
+            transition: width .25s ease
         }
 
         .card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 20px #0b1b3a2b
+            border-color: #111826;
+            box-shadow: 0 16px 32px rgba(17, 24, 38, .12)
+        }
+
+        .card:hover::after {
+            width: 100%
         }
 
         .card img {
             width: 100%;
-            height: auto
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            background: #f1f4f9;
+            clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+            transition: transform .35s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        .card:hover img {
+            transform: scale(1.04)
         }
 
         .card span {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            padding: 12px 18px;
-            font-weight: 600
+            gap: 12px;
+            padding: 18px 22px;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: .02em;
+            color: var(--ink);
+            background: #fff;
+            margin-top: auto;
+            transition: background .25s ease, color .25s ease
+        }
+
+        .card:hover span {
+            background: #111826;
+            color: #fff
+        }
+
+        .card span svg {
+            color: #111826;
+            transition: transform .25s cubic-bezier(.22, 1, .36, 1), color .25s ease
+        }
+
+        .card:hover span svg {
+            color: var(--navy);
+            transform: translateX(6px)
         }
 
         .banner {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            background: linear-gradient(100deg, #123766, #0a2147);
+            background: linear-gradient(100deg, #3a85b8, #5eaadc);
             color: #fff;
             min-height: 166px
         }
@@ -533,53 +593,72 @@
         }
 
         footer {
-            background: var(--navy);
+            background: #0f2438;
             color: #fff;
-            padding: 48px var(--pad) 24px;
-            margin-top: 40px
+            padding: 56px var(--pad) 28px;
+            /* margin-top: 48px */
         }
 
         .footer-grid {
             display: grid;
             grid-template-columns: 2fr 1fr 1fr;
-            gap: 32px;
-            padding-bottom: 32px;
-            border-bottom: 1px solid rgba(255, 255, 255, .15)
+            gap: 40px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid rgba(255, 255, 255, .12)
+        }
+
+        .footer-logo {
+            height: 64px;
+            width: auto;
+            margin-bottom: 14px
         }
 
         .footer-col h3 {
-            font-size: 18px;
-            margin-bottom: 10px
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -.01em;
+            margin-bottom: 12px;
+            color: #fff
         }
 
         .footer-col h4 {
-            font-size: 15px;
-            margin-bottom: 12px;
-            color: #cfd8e8
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 14px;
+            color: var(--navy)
         }
 
         .footer-col p {
-            color: #cfd8e8;
-            font-size: 14px;
-            max-width: 340px
+            color: #cbd8e6;
+            font-size: 15px;
+            line-height: 1.65;
+            max-width: 360px
         }
 
         .footer-col ul {
             display: grid;
-            gap: 8px;
-            font-size: 14px;
-            color: #cfd8e8
+            gap: 10px;
+            font-size: 15px;
+            line-height: 1.5;
+            color: #e2ebf3
+        }
+
+        .footer-col a {
+            transition: color .15s ease
         }
 
         .footer-col a:hover {
-            color: #fff;
-            text-decoration: underline
+            color: var(--navy);
+            text-decoration: none
         }
 
         .footer-bottom {
-            padding-top: 20px;
+            padding-top: 24px;
             font-size: 13px;
-            color: #9fb0cc;
+            letter-spacing: .02em;
+            color: #8fa4ba;
             text-align: center
         }
 
@@ -587,6 +666,196 @@
             .footer-grid {
                 grid-template-columns: 1fr;
                 gap: 24px
+            }
+        }
+
+        .quote-wrap {
+            position: relative;
+            display: inline-block
+        }
+
+        .quote-tooltip {
+            display: none;
+            position: absolute;
+            top: calc(100% + 14px);
+            right: 0;
+            width: 240px;
+            padding: 18px;
+            background: #fff;
+            color: var(--ink);
+            border: 1px solid #dce3ed;
+            border-radius: 12px;
+            box-shadow: 0 18px 38px rgba(17, 24, 38, .18);
+            z-index: 50;
+            text-align: center
+        }
+
+        .quote-tooltip::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            right: 24px;
+            width: 14px;
+            height: 14px;
+            background: #fff;
+            border-top: 1px solid #dce3ed;
+            border-left: 1px solid #dce3ed;
+            transform: rotate(45deg)
+        }
+
+        .quote-tooltip img {
+            width: 172px;
+            height: 172px;
+            object-fit: contain;
+            margin: 0 auto 14px;
+            padding: 8px;
+            background: #f8fafd;
+            border-radius: 8px;
+            border: 1px solid #e6ebf2
+        }
+
+        .quote-tooltip .quote-mail {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 16px;
+            background: #111826;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background .2s ease, transform .15s ease
+        }
+
+        .quote-tooltip .quote-mail:hover {
+            background: var(--navy);
+            transform: translateY(-1px)
+        }
+
+        @media(min-width:768px) {
+            .quote-wrap.open .quote-tooltip {
+                display: block
+            }
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
+            align-items: center;
+            padding: 64px var(--pad);
+            background: #fff;
+            border-top: 1px solid #e6ebf2
+        }
+
+        .about .eyebrow {
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 10px
+        }
+
+        .about .eyebrow::after {
+            background: var(--navy)
+        }
+
+        .about h2 {
+            font-size: clamp(26px, 3vw, 34px);
+            color: var(--ink);
+            margin-bottom: 16px;
+            line-height: 1.2
+        }
+
+        .about-desc {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.7
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px
+        }
+
+        .about-stats li {
+            padding: 24px;
+            background: #f8fafd;
+            border: 1px solid #e6ebf2;
+            border-left: 4px solid var(--navy)
+        }
+
+        .about-stats strong {
+            display: block;
+            font-size: 28px;
+            color: var(--ink);
+            margin-bottom: 4px
+        }
+
+        .about-stats span {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .industries {
+            padding: 64px var(--pad);
+            background: #fff
+        }
+
+        .industries h2 {
+            text-align: center;
+            font-size: clamp(26px, 3vw, 34px);
+            color: var(--ink);
+            margin-bottom: 36px
+        }
+
+        .ind-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px
+        }
+
+        .ind-grid li {
+            padding: 28px 24px;
+            background: #f8fafd;
+            border: 1px solid #e6ebf2;
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease
+        }
+
+        .ind-grid li:hover {
+            transform: translateY(-4px);
+            border-color: #111826;
+            box-shadow: 0 12px 24px rgba(17, 24, 38, .08)
+        }
+
+        .ind-grid h3 {
+            font-size: 18px;
+            color: var(--ink);
+            margin: 14px 0 8px
+        }
+
+        .ind-grid p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6
+        }
+
+        @media(max-width:920px) {
+            .about {
+                grid-template-columns: 1fr;
+                gap: 32px
+            }
+
+            .ind-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:560px) {
+            .ind-grid,
+            .about-stats {
+                grid-template-columns: 1fr
             }
         }
 

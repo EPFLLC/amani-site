@@ -4,9 +4,13 @@
   "solutionsTitle": "Our Packaging Solutions",
   "brand": {
     "name": "Beijing Amani\nImport & Export Co Ltd",
-    "logo": "assets/logo.png",
+    "logo": "assets/logo.svg",
+    "logomark": "assets/logomark.svg",
+    "vertLogo": "assets/logomark.svg",
     "email": "sales@beijingamani.com",
-    "phone": "+86 10 1234 5678"
+    "phone": "+86 18 6000 53205",
+    "mobile": "+8618501949880",
+    "wechatQr": "assets/wechat-qr.png"
   },
   "nav": [
     {
@@ -58,39 +62,29 @@
     {
       "title": "Global Sourcing",
       "subtitle": "Wide Product Range",
-      "icon": "<svg class=\"f\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n                    <circle cx=\"12\" cy=\"12\" r=\"9\" />\n                    <path d=\"M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18\" />\n                </svg>"
+      "icon": "globe"
     },
     {
       "title": "Quality Assurance",
       "subtitle": "International Standards",
-      "icon": "<svg class=\"f\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n                    <circle cx=\"12\" cy=\"9\" r=\"6\" />\n                    <circle cx=\"12\" cy=\"9\" r=\"3\" />\n                    <path d=\"m8.500 14-1.500 7 5-2.500 5 2.500-1.500-7\" />\n                </svg>"
+      "icon": "award"
     },
     {
       "title": "Reliable Supply",
       "subtitle": "On-Time Delivery",
-      "icon": "<svg class=\"f\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n                    <path d=\"M2 6h12v11H2zM14 10h4l4 4v3h-8\" />\n                    <circle cx=\"6\" cy=\"18\" r=\"2\" />\n                    <circle cx=\"18\" cy=\"18\" r=\"2\" />\n                </svg>"
+      "icon": "truck"
     },
     {
       "title": "Customer Focus",
       "subtitle": "Tailored Solutions",
-      "icon": "<svg class=\"f\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n                    <path d=\"m2 8 4-3 4 2 3-1 5 0 4 3-3 7-3 3-3-1-3 1-6-6zM10 7 8 11c1 2 3 1 5-1l6 5\" />\n                </svg>"
+      "icon": "handshake"
     }
   ],
   "solutions": [
     {
-      "title": "Printed Films",
+      "title": "Aluminium Lid",
       "href": "#contact",
-      "image": "assets/printed-films.jpg"
-    },
-    {
-      "title": "Laminated Rolls",
-      "href": "#contact",
-      "image": "assets/laminated-rolls.jpg"
-    },
-    {
-      "title": "Flexible Pouches",
-      "href": "#contact",
-      "image": "assets/flexible-pouches.jpg"
+      "image": "assets/aluminium-lidding.jpg"
     },
     {
       "title": "Shrink Sleeves",
@@ -98,16 +92,67 @@
       "image": "assets/shrink-sleeves.jpg"
     },
     {
-      "title": "Aluminium Lidding",
+      "title": "Printed Wrap-Around Labels",
       "href": "#contact",
-      "image": "assets/aluminium-lidding.jpg"
+      "image": "assets/printed-wrap-around-labels.jpg"
     },
     {
-      "title": "Raw Materials",
+      "title": "Laminated Rolls",
       "href": "#contact",
-      "image": "assets/raw-materials.jpg"
+      "image": "assets/laminated-rolls.jpg"
+    },
+    {
+      "title": "Self Adhesive Stickers",
+      "href": "#contact",
+      "image": "assets/self-adhesive-stickers.jpg"
+    },
+    {
+      "title": "Stretch Films",
+      "href": "#contact",
+      "image": "assets/stretch-films.jpg"
+    },
+    {
+      "title": "PE Shrink Film",
+      "href": "#contact",
+      "image": "assets/pe-shrink-film.jpg"
     }
   ],
+  "about": {
+    "eyebrow": "About Beijing Amani",
+    "title": "Trusted Global Partner in Flexible Packaging",
+    "description": "Beijing Amani Import & Export Co Ltd specializes in sourcing, manufacturing, and exporting high-barrier flexible packaging materials. From custom-printed films and laminated rolls to aluminium lidding and shrink sleeves, we deliver consistent quality and reliable logistics to brands worldwide.",
+    "stats": [
+      { "value": "Custom", "label": "Tailored Specifications" },
+      { "value": "Global", "label": "Export & Logistics" },
+      { "value": "Strict", "label": "Quality Inspection" },
+      { "value": "Direct", "label": "Factory Sourcing" }
+    ]
+  },
+  "industries": {
+    "title": "Industries We Serve",
+    "items": [
+      {
+        "title": "Food & Snacks",
+        "description": "High-barrier laminated rolls, pouches, and lidding for freshness and extended shelf life.",
+        "icon": "utensils"
+      },
+      {
+        "title": "Beverage & Dairy",
+        "description": "Vibrant shrink sleeves, wrap-around labels, and die-cut aluminium cup lids.",
+        "icon": "cup-soda"
+      },
+      {
+        "title": "Pharmaceuticals",
+        "description": "Tamper-evident seals, blister foils, and medical-grade barrier packaging.",
+        "icon": "pill"
+      },
+      {
+        "title": "Industrial & Logistics",
+        "description": "Heavy-duty PE shrink films, pallet stretch films, and protective wraps.",
+        "icon": "package"
+      }
+    ]
+  },
   "banner": {
     "title": "Connecting China to the World",
     "subtitle": "High-Quality Packaging Materials & Solutions for Global Markets",
