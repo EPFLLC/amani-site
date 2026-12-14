@@ -736,6 +736,8 @@ footer {
 }
 
 .footer-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
     display: grid;
     grid-template-columns: 1.6fr 1fr 1.2fr;
     gap: 36px;
@@ -789,6 +791,8 @@ footer {
 }
 
 .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
     padding-top: 20px;
     font-size: 13px;
     color: #8ea3ba;
