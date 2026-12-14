@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beijingamani.com/sitemap.xml
+LLMs: https://beijingamani.com/llms.txt

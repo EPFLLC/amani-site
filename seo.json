@@ -1,0 +1,29 @@
+{
+  "title": "Beijing Amani Import & Export Co., Ltd. | Total Flexible Packaging Solutions",
+  "description": "Beijing Amani Import & Export Co., Ltd. supplies custom-printed flexible packaging films, laminated rolls, pouches, shrink sleeves, aluminium lidding, self-adhesive stickers, stretch films, and PE shrink films worldwide.",
+  "keywords": "flexible packaging, printed films, laminated rolls, shrink sleeves, aluminium lidding, self-adhesive stickers, stretch film, PE shrink film, Beijing Amani",
+  "canonical": "https://beijingamani.com/",
+  "og": {
+    "title": "Beijing Amani | Total Flexible Packaging Solutions",
+    "description": "Custom-printed flexible packaging films, laminated rolls, shrink sleeves, aluminium lidding, and industrial stretch/shrink films for global markets.",
+    "type": "website",
+    "url": "https://beijingamani.com/",
+    "image": "https://beijingamani.com/assets/hero.jpg"
+  },
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Beijing Amani Import & Export Co., Ltd.",
+    "url": "https://beijingamani.com/",
+    "logo": "https://beijingamani.com/assets/logo.svg",
+    "email": "sales@beijingamani.com",
+    "telephone": "+86 18 6000 53205",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Room 28, Shutyubei Forest Firefighting Team, Zhugezhuang Town, Miyun District",
+      "addressLocality": "Beijing",
+      "addressCountry": "CN"
+    },
+    "description": "Global supplier of flexible packaging materials including printed films, laminated rolls, shrink sleeves, aluminium lidding, self-adhesive labels, stretch films, and PE shrink films."
+  }
+}

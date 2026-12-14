@@ -79,30 +79,180 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const heroEl = document.querySelector('.hero');
-        if (heroEl && data.heroHtml) {
-            heroEl.innerHTML = data.heroHtml;
+        if (heroEl && data.hero) {
+            const h = data.hero;
+            heroEl.innerHTML = `
+                <div class="hero-copy">
+                    <div class="eyebrow">${h.eyebrow || ''}</div>
+                    <h1>${h.title || ''}</h1>
+                    ${(h.paragraphs || []).map(p => `<p>${p}</p>`).join('')}
+                    <div class="actions">
+                        <a class="btn" href="#products">${h.primaryBtn || ''}</a>
+                        <a class="btn outline" href="#contact">${h.secondaryBtn || ''}</a>
+                    </div>
+                </div>
+                <img class="hero-img" src="" alt="${h.imageAlt || ''}" />
+            `;
         }
 
-        if (data.sections) {
-            Object.entries(data.sections).forEach(([id, html]) => {
-                const sec = document.getElementById(id);
-                if (sec) sec.innerHTML = html;
-            });
+        const prodEl = document.getElementById('products');
+        if (prodEl && data.products) {
+            const p = data.products;
+            prodEl.innerHTML = `
+                <div class="eyebrow reveal">${p.eyebrow || ''}</div>
+                <h2 class="reveal">${p.title || ''}</h2>
+                <div class="grid products">
+                    ${(p.items || []).map(item => `
+                        <article class="tile reveal">
+                            <img alt="${item.alt || item.title}" loading="lazy" src="" />
+                            <div>
+                                <h3>${item.title}</h3>
+                                ${item.types ? `<p class="types">${item.types}</p>` : ''}
+                                ${(item.description || []).map(d => `<p>${d}</p>`).join('')}
+                                ${item.spec ? `<p class="spec">${item.spec}</p>` : ''}
+                                <a class="product-link" href="#contact">${item.linkText || ''}</a>
+                            </div>
+                        </article>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        const techEl = document.getElementById('technology');
+        if (techEl && data.technology) {
+            const t = data.technology;
+            techEl.innerHTML = `
+                <div class="eyebrow reveal">${t.eyebrow || ''}</div>
+                <h2 class="reveal">${t.title || ''}</h2>
+                <div class="grid machines">
+                    ${(t.items || []).map(item => `
+                        <article class="tile reveal">
+                            <img alt="${item.alt || item.title}" loading="lazy" src="" />
+                            <div>
+                                <h3>${item.title}</h3>
+                                <p>${item.description || ''}</p>
+                            </div>
+                        </article>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        ['labels', 'industries', 'quality', 'about'].forEach(key => {
+            const el = document.getElementById(key);
+            const sec = data[key];
+            if (el && sec) {
+                el.innerHTML = `
+                    <div class="eyebrow reveal">${sec.eyebrow || ''}</div>
+                    <h2 class="reveal">${sec.title || ''}</h2>
+                    ${sec.intro ? `<div class="intro reveal"><p>${sec.intro}</p></div>` : ''}
+                    <div class="grid detail-grid">
+                        ${(sec.items || []).map(item => `
+                            <article class="detail reveal">
+                                <h3>${item.title}</h3>
+                                <p>${item.description}</p>
+                            </article>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        });
+
+        const wfEl = document.getElementById('workflow');
+        if (wfEl && data.workflow) {
+            const w = data.workflow;
+            wfEl.innerHTML = `
+                <div class="eyebrow reveal">${w.eyebrow || ''}</div>
+                <h2 class="reveal">${w.title || ''}</h2>
+                <div class="grid flow">
+                    ${(w.steps || []).map(s => `
+                        <div class="step reveal">
+                            <b>${s.step}</b>
+                            <h3>${s.title}</h3>
+                            <p>${s.description}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        const benEl = document.getElementById('benefits');
+        if (benEl && data.benefits) {
+            const b = data.benefits;
+            benEl.innerHTML = `
+                <div class="eyebrow reveal">${b.eyebrow || ''}</div>
+                <h2 class="reveal">${b.title || ''}</h2>
+                <div class="grid benefits">
+                    ${(b.items || []).map(item => `
+                        <div class="benefit reveal">
+                            <span><i data-lucide="${item.icon}"></i></span>
+                            <h3>${item.title}</h3>
+                            <p>${item.description}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        const faqSec = document.getElementById('faq');
+        if (faqSec && Array.isArray(data.faq)) {
+            faqSec.innerHTML = `
+                <h2 class="reveal">${data.faqTitle || 'FAQ'}</h2>
+                <div class="faq">
+                    ${data.faq.map(item => `
+                        <details class="reveal visible">
+                            <summary>${item.question}</summary>
+                            <p>${item.answer}</p>
+                        </details>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        const contactEl = document.getElementById('contact');
+        if (contactEl && data.contact) {
+            const c = data.contact;
+            const fl = c.fields || {};
+            contactEl.innerHTML = `
+                <div class="eyebrow">${c.eyebrow || ''}</div>
+                <h2>${c.title || ''}</h2>
+                <p>${c.subtitle || ''}</p>
+                <form>
+                    <label>${fl.nameLabel || ''}<input name="name" type="text" placeholder="${fl.namePlaceholder || ''}" required></label>
+                    <label>${fl.emailLabel || ''}<input name="email" type="email" placeholder="${fl.emailPlaceholder || ''}" required></label>
+                    <label class="wide">${fl.subjectLabel || ''}<input name="subject" type="text" placeholder="${fl.subjectPlaceholder || ''}" required></label>
+                    <label class="wide">${fl.descLabel || ''}<textarea name="description" rows="4" placeholder="${fl.descPlaceholder || ''}" required></textarea></label>
+                    <button class="btn wide" type="submit">${c.submitText || ''}</button>
+                    <p class="wide" id="status" role="status"></p>
+                </form>
+            `;
         }
 
         const footerEl = document.querySelector('footer');
-        if (footerEl && data.footerHtml) {
-            footerEl.innerHTML = data.footerHtml;
-        }
-
-        const faqEl = document.querySelector('.faq');
-        if (faqEl && Array.isArray(data.faq) && data.faq.length) {
-            faqEl.innerHTML = data.faq.map(item => `
-                <details class="reveal visible">
-                    <summary>${item.question}</summary>
-                    <p>${item.answer}</p>
-                </details>
-            `).join('');
+        if (footerEl && data.footer) {
+            const f = data.footer;
+            const email = data.brand?.email || '';
+            const phones = Array.isArray(data.brand?.phones) ? data.brand.phones : [];
+            footerEl.innerHTML = `
+                <div class="footer-wrap">
+                    <div class="footer-col footer-brand">
+                        <img src="${data.brand?.vertLogo || ''}" alt="${data.brand?.name || ''}" class="footer-logo">
+                    </div>
+                    <div class="footer-col">
+                        <h4>${f.linksTitle || ''}</h4>
+                        <ul>${(f.links || []).map(l => `<li><a href="${l.href}">${l.label}</a></li>`).join('')}</ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>${f.contactTitle || ''}</h4>
+                        <ul>
+                            ${email ? `<li><a href="mailto:${email}">${email}</a></li>` : ''}
+                            ${phones.map(p => `<li><a href="tel:${p.replace(/\s+/g, '')}">${p}</a></li>`).join('')}
+                            ${f.address ? `<li>${f.address}</li>` : ''}
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">${f.copyright || ''}</div>
+            `;
         }
 
         setupQuoteTooltip(data);
@@ -274,6 +424,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    async function loadSeo() {
+        try {
+            const res = await fetch('seo.json');
+            if (!res.ok) return;
+            const seo = await res.json();
+            const setMeta = (sel, attr, val) => {
+                const el = document.querySelector(sel);
+                if (el && val) el.setAttribute(attr, val);
+            };
+            if (seo.description) setMeta('meta[name="description"]', 'content', seo.description);
+            if (seo.keywords) setMeta('meta[name="keywords"]', 'content', seo.keywords);
+            if (seo.canonical) setMeta('link[rel="canonical"]', 'href', seo.canonical);
+            if (seo.og) {
+                setMeta('meta[property="og:title"]', 'content', seo.og.title);
+                setMeta('meta[property="og:description"]', 'content', seo.og.description);
+                setMeta('meta[property="og:url"]', 'content', seo.og.url);
+                setMeta('meta[property="og:image"]', 'content', seo.og.image);
+            }
+            const ld = document.getElementById('seo-jsonld');
+            if (ld && seo.jsonLd) ld.textContent = JSON.stringify(seo.jsonLd);
+        } catch {
+            // ignore
+        }
+    }
+
+    loadSeo();
     const savedLang = localStorage.getItem('amani_lang') || 'zh';
     if (langSwitch) {
         langSwitch.value = savedLang;
