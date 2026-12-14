@@ -106,8 +106,83 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         setupQuoteTooltip(data);
+        setupContactForm(data);
         observeReveals();
         if (window.lucide) lucide.createIcons();
+    }
+
+    async function loadEnvConfig() {
+        try {
+            const res = await fetch('.env');
+            if (!res.ok) return {};
+            const text = await res.text();
+            const env = {};
+            text.split(/\r?\n/).forEach(line => {
+                const trimmed = line.trim();
+                if (!trimmed || trimmed.startsWith('#')) return;
+                const eq = trimmed.indexOf('=');
+                if (eq > 0) {
+                    env[trimmed.slice(0, eq).trim()] = trimmed.slice(eq + 1).trim();
+                }
+            });
+            return {
+                publicKey: env.EMAILJS_PUBLIC_KEY,
+                serviceId: env.EMAILJS_SERVICE_ID,
+                templateId: env.EMAILJS_TEMPLATE_ID
+            };
+        } catch {
+            return {};
+        }
+    }
+
+    function setupContactForm(data) {
+        const form = document.querySelector('#contact form');
+        const statusEl = document.getElementById('status');
+        if (!form) return;
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const isZh = document.documentElement.lang === 'zh-CN';
+            const btn = form.querySelector('button[type="submit"], button:not([type])');
+            const envCfg = await loadEnvConfig();
+            const cfg = {
+                publicKey: envCfg.publicKey || data.emailjs?.publicKey,
+                serviceId: envCfg.serviceId || data.emailjs?.serviceId,
+                templateId: envCfg.templateId || data.emailjs?.templateId
+            };
+
+            if (!cfg.publicKey || !cfg.serviceId || !cfg.templateId || cfg.publicKey.startsWith('YOUR_')) {
+                if (statusEl) {
+                    statusEl.textContent = isZh
+                        ? '请先在 .env 中配置 EmailJS 的 EMAILJS_PUBLIC_KEY、EMAILJS_SERVICE_ID 和 EMAILJS_TEMPLATE_ID。'
+                        : 'Please configure EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, and EMAILJS_TEMPLATE_ID in .env.';
+                }
+                return;
+            }
+
+            if (btn) btn.disabled = true;
+            if (statusEl) statusEl.textContent = isZh ? '正在发送...' : 'Sending...';
+
+            try {
+                emailjs.init({ publicKey: cfg.publicKey });
+                await emailjs.sendForm(cfg.serviceId, cfg.templateId, form);
+                if (statusEl) {
+                    statusEl.textContent = isZh
+                        ? '感谢您的询盘！我们已收到您的信息，将尽快与您联系。'
+                        : 'Thank you! Your inquiry has been sent. We will respond shortly.';
+                }
+                form.reset();
+            } catch (err) {
+                console.error('EmailJS error:', err);
+                if (statusEl) {
+                    statusEl.textContent = isZh
+                        ? '发送失败，请稍后重试或直接发送邮件至 sales@beijingamani.com。'
+                        : 'Failed to send. Please try again or email sales@beijingamani.com directly.';
+                }
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        });
     }
 
     function observeReveals() {
@@ -199,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    const savedLang = localStorage.getItem('fix_site_lang') || 'en';
+    const savedLang = localStorage.getItem('fix_site_lang') || 'zh';
     if (langSwitch) {
         langSwitch.value = savedLang;
         langSwitch.addEventListener('change', (e) => loadLanguage(e.target.value));
