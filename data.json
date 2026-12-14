@@ -1,4 +1,7 @@
 {
+  "pageTitle": "Beijing Amani Import & Export | Flexible Packaging Solutions",
+  "ctaQuote": "Request a Quote",
+  "solutionsTitle": "Our Packaging Solutions",
   "brand": {
     "name": "Beijing Amani\nImport & Export Co Ltd",
     "logo": "assets/logo.png",
@@ -46,6 +49,8 @@
     "eyebrow": "Your global packaging partner",
     "title": "Total Flexible\nPackaging Solutions",
     "lead": "Innovative Packaging. Global Sourcing. Reliable Supply.",
+    "primaryBtn": "Explore Our Products",
+    "secondaryBtn": "Contact Us",
     "image": "assets/hero.jpg",
     "imageAlt": "Printed film rolls, pouches and lidding cups"
   },
@@ -104,6 +109,21 @@
     }
   ],
   "banner": {
-    "image": "assets/ship.jpg"
+    "title": "Connecting China to the World",
+    "subtitle": "High-Quality Packaging Materials & Solutions for Global Markets",
+    "image": "assets/ship.jpg",
+    "imageAlt": "Container ship at a port"
+  },
+  "footer": {
+    "company": "Beijing Amani Import & Export Co Ltd",
+    "tagline": "Innovative Packaging. Global Sourcing. Reliable Supply.",
+    "quickLinks": [
+      { "label": "Home", "href": "#home" },
+      { "label": "Products", "href": "#products" },
+      { "label": "Quality", "href": "#quality" },
+      { "label": "Global Supply", "href": "#supply" }
+    ],
+    "address": "Beijing, China",
+    "copyright": "© 2026 Beijing Amani Import & Export Co Ltd. All rights reserved."
   }
 }

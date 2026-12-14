@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!res.ok) throw new Error(`Failed to load data.json: ${res.status}`);
         const data = await res.json();
 
+        if (data.pageTitle) document.title = data.pageTitle;
+
         // Brand
         if (data.brand) {
             const brandImg = document.querySelector('.brand img');
@@ -46,6 +48,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             `).join('');
         }
 
+        const quoteBtn = document.querySelector('nav .quote');
+        if (quoteBtn && data.ctaQuote) {
+            const svg = quoteBtn.querySelector('svg');
+            quoteBtn.textContent = '';
+            if (svg) quoteBtn.appendChild(svg);
+            quoteBtn.append(data.ctaQuote);
+        }
+
         // Hero
         if (data.hero) {
             const eyebrow = document.querySelector('.hero .eyebrow');
@@ -64,6 +74,19 @@ document.addEventListener('DOMContentLoaded', async () => {
                 heroArt.src = data.hero.image;
                 heroArt.alt = data.hero.imageAlt || '';
             }
+
+            const primaryBtn = document.querySelector('.hero .btn.red');
+            if (primaryBtn && data.hero.primaryBtn) {
+                const svg = primaryBtn.querySelector('svg');
+                primaryBtn.textContent = '';
+                primaryBtn.append(`${data.hero.primaryBtn} `);
+                if (svg) primaryBtn.appendChild(svg);
+            }
+
+            const secondaryBtn = document.querySelector('.hero .btn:not(.red)');
+            if (secondaryBtn && data.hero.secondaryBtn) {
+                secondaryBtn.textContent = data.hero.secondaryBtn;
+            }
         }
 
         // Features
@@ -81,6 +104,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         // Solutions
+        const solutionsTitle = document.querySelector('.solutions h2');
+        if (solutionsTitle && data.solutionsTitle) {
+            solutionsTitle.textContent = data.solutionsTitle;
+        }
         const solutionsGrid = document.querySelector('.solutions .grid');
         if (solutionsGrid && Array.isArray(data.solutions)) {
             solutionsGrid.innerHTML = data.solutions.map(item => `
@@ -96,9 +123,47 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         // Banner
-        const shipImg = document.querySelector('.banner .ship');
-        if (shipImg && data.banner?.image) {
-            shipImg.src = data.banner.image;
+        if (data.banner) {
+            const shipImg = document.querySelector('.banner .ship');
+            if (shipImg && data.banner.image) {
+                shipImg.src = data.banner.image;
+                shipImg.alt = data.banner.imageAlt || '';
+            }
+            const bannerTitle = document.querySelector('.banner .say h2');
+            if (bannerTitle && data.banner.title) bannerTitle.textContent = data.banner.title;
+            const bannerSub = document.querySelector('.banner .say p');
+            if (bannerSub && data.banner.subtitle) bannerSub.textContent = data.banner.subtitle;
+        }
+
+        // Footer
+        const footerEl = document.querySelector('footer#contact');
+        if (footerEl && data.footer) {
+            const linksHtml = (data.footer.quickLinks || [])
+                .map(l => `<li><a href="${l.href}">${l.label}</a></li>`)
+                .join('');
+            const email = data.brand?.email || '';
+            const phone = data.brand?.phone || '';
+            footerEl.innerHTML = `
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h3>${data.footer.company || ''}</h3>
+                        <p>${data.footer.tagline || ''}</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul>${linksHtml}</ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Contact Us</h4>
+                        <ul>
+                            ${email ? `<li><a href="mailto:${email}">${email}</a></li>` : ''}
+                            ${phone ? `<li><a href="tel:${phone.replace(/\s+/g, '')}">${phone}</a></li>` : ''}
+                            ${data.footer.address ? `<li>${data.footer.address}</li>` : ''}
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">${data.footer.copyright || ''}</div>
+            `;
         }
     } catch (err) {
         console.error('Error initializing page data:', err);
