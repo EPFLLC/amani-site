@@ -1,0 +1,27 @@
+{
+  "brand": {
+    "logo": "assets/logo.svg",
+    "logomark": "assets/logomark.svg",
+    "vertLogo": "assets/vert-logo.svg",
+    "wechatQr": "assets/whatsapp-qr.png"
+  },
+  "hero": "assets/hero.jpg",
+  "products": [
+    "assets/01.png",
+    "assets/02.png",
+    "assets/03.png",
+    "assets/04.png",
+    "assets/05.png",
+    "assets/06.png",
+    "assets/07.png",
+    "assets/08.png",
+    "assets/09.png"
+  ],
+  "machines": [
+    "assets/rotogravure.png",
+    "assets/lam machine.png",
+    "assets/slitting.png",
+    "assets/pouch machine.png",
+    "assets/qatest.png"
+  ]
+}
