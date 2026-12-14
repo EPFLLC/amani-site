@@ -726,3 +726,78 @@ nav {
         mask-image: none;
     }
 }
+
+/* --- Footer Redesign --- */
+footer {
+    background: #061c36;
+    color: #c4d2e1;
+    padding: 52px clamp(20px, 3vw, 48px) 24px;
+    text-align: left;
+}
+
+.footer-wrap {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr;
+    gap: 36px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-logo {
+    height: 140px;
+    width: auto;
+    margin-bottom: 0;
+}
+
+.footer-col h3 {
+    font-size: 18px;
+    color: #fff;
+    margin: 0 0 8px;
+}
+
+.footer-col h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin: 0 0 14px;
+}
+
+.footer-col p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    color: #b7c8da;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 9px;
+    font-size: 14px;
+}
+
+.footer-col a {
+    color: #d9e6f3;
+    transition: color 0.15s ease;
+}
+
+.footer-col a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    font-size: 13px;
+    color: #8ea3ba;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .footer-wrap {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}

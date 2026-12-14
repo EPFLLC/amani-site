@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadLanguage(lang) {
         const file = lang === 'zh' ? 'data.zh.json' : 'data.json';
         document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-        localStorage.setItem('fix_site_lang', lang);
+        localStorage.setItem('amani_lang', lang);
         try {
             const [dataRes, assetRes] = await Promise.all([
                 fetch(file),
@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    const savedLang = localStorage.getItem('fix_site_lang') || 'zh';
+    const savedLang = localStorage.getItem('amani_lang') || 'zh';
     if (langSwitch) {
         langSwitch.value = savedLang;
         langSwitch.addEventListener('change', (e) => loadLanguage(e.target.value));
