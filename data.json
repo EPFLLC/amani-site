@@ -3,11 +3,7 @@
     "name": "Beijing Amani\nImport & Export Co Ltd",
     "logo": "assets/logo.png",
     "email": "sales@beijingamani.com",
-    "phone": "+86 10 1234 5678",
-    "languages": [
-      "EN",
-      "中文"
-    ]
+    "phone": "+86 10 1234 5678"
   },
   "nav": [
     {
@@ -106,5 +102,8 @@
       "href": "#contact",
       "image": "assets/raw-materials.jpg"
     }
-  ]
+  ],
+  "banner": {
+    "image": "assets/ship.jpg"
+  }
 }
