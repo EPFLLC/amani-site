@@ -713,3 +713,16 @@ nav {
     align-items: center;
     gap: 10px;
 }
+
+.hero-img {
+    clip-path: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .45) 14%, #000 32%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .45) 14%, #000 32%);
+}
+
+@media (max-width: 650px) {
+    .hero-img {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}

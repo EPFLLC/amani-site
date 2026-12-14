@@ -127,13 +127,42 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    let heroTimer = null;
+
+    function startHeroFrameAnimation(imgEl, frames) {
+        if (heroTimer) {
+            clearInterval(heroTimer);
+            heroTimer = null;
+        }
+        imgEl.src = frames[0];
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        // Preload frames
+        frames.forEach(src => {
+            const pre = new Image();
+            pre.src = src;
+        });
+
+        let idx = 0;
+        heroTimer = setInterval(() => {
+            idx = (idx + 1) % frames.length;
+            imgEl.src = frames[idx];
+        }, 80);
+    }
+
     function applyAssets(assets) {
         if (!assets) return;
         const logoImg = document.querySelector('.top .logo');
         if (logoImg && assets.brand?.logo) logoImg.src = assets.brand.logo;
 
         const heroImg = document.querySelector('.hero-img');
-        if (heroImg && assets.hero) heroImg.src = assets.hero;
+        if (heroImg) {
+            if (Array.isArray(assets.heroFrames) && assets.heroFrames.length > 1) {
+                startHeroFrameAnimation(heroImg, assets.heroFrames);
+            } else if (assets.hero) {
+                heroImg.src = assets.hero;
+            }
+        }
 
         if (Array.isArray(assets.products)) {
             document.querySelectorAll('.products .tile img').forEach((img, i) => {
