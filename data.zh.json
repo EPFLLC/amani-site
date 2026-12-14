@@ -300,14 +300,76 @@
     ]
   },
   "workflow": {
-    "eyebrow": "From concept to delivery",
-    "title": "A Streamlined Working Flow",
-    "steps": []
+    "eyebrow": "从概念到交付",
+    "title": "高效流畅的合作流程",
+    "steps": [
+      {
+        "step": "1",
+        "title": "需求沟通",
+        "description": "产品规格与应用场景"
+      },
+      {
+        "step": "2",
+        "title": "设计与选材",
+        "description": "版面设计与阻隔结构"
+      },
+      {
+        "step": "3",
+        "title": "凹版印刷",
+        "description": "高精度多色印刷"
+      },
+      {
+        "step": "4",
+        "title": "多层复合",
+        "description": "高强度复合粘接"
+      },
+      {
+        "step": "5",
+        "title": "分切制袋",
+        "description": "定制分切与袋型加工"
+      },
+      {
+        "step": "6",
+        "title": "品质检验",
+        "description": "过程巡检与出厂检测"
+      },
+      {
+        "step": "7",
+        "title": "全球交付",
+        "description": "国际物流与出口协调"
+      }
+    ]
   },
   "benefits": {
-    "eyebrow": "Why choose AMANI",
+    "eyebrow": "为什么选择 AMANI",
     "title": "您值得信赖的包装合作伙伴",
-    "items": []
+    "items": [
+      {
+        "icon": "shield-check",
+        "title": "定制化包装",
+        "description": "量身定制材料与袋型结构"
+      },
+      {
+        "icon": "sparkles",
+        "title": "成本优化",
+        "description": "兼顾材料性能与工艺效率"
+      },
+      {
+        "icon": "truck",
+        "title": "品质稳定",
+        "description": "严格品控确保一致表现"
+      },
+      {
+        "icon": "globe",
+        "title": "技术支持",
+        "description": "从方案设计到生产应用全程指导"
+      },
+      {
+        "icon": "award",
+        "title": "全球供应",
+        "description": "灵活稳定的国际供应链"
+      }
+    ]
   },
   "faqTitle": "常见问题",
   "faq": [

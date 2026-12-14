@@ -302,12 +302,74 @@
   "workflow": {
     "eyebrow": "From concept to delivery",
     "title": "A Streamlined Working Flow",
-    "steps": []
+    "steps": [
+      {
+        "step": "01",
+        "title": "Requirements",
+        "description": "Product, size and application"
+      },
+      {
+        "step": "02",
+        "title": "Design & Materials",
+        "description": "Artwork and structure"
+      },
+      {
+        "step": "03",
+        "title": "Printing",
+        "description": "High-quality rotogravure"
+      },
+      {
+        "step": "04",
+        "title": "Lamination",
+        "description": "Multilayer bonding"
+      },
+      {
+        "step": "05",
+        "title": "Converting",
+        "description": "Slitting and pouch making"
+      },
+      {
+        "step": "06",
+        "title": "Quality Inspection",
+        "description": "In-process and final checks"
+      },
+      {
+        "step": "07",
+        "title": "Global Delivery",
+        "description": "Shipment coordination"
+      }
+    ]
   },
   "benefits": {
     "eyebrow": "Why choose AMANI",
     "title": "Your Reliable Packaging Partner",
-    "items": []
+    "items": [
+      {
+        "icon": "shield-check",
+        "title": "Customized Packaging",
+        "description": "Tailored materials and formats"
+      },
+      {
+        "icon": "sparkles",
+        "title": "Cost Optimization",
+        "description": "Material and process efficiency"
+      },
+      {
+        "icon": "truck",
+        "title": "Quality Assurance",
+        "description": "Reliable product performance"
+      },
+      {
+        "icon": "globe",
+        "title": "Technical Support",
+        "description": "Guidance from concept to application"
+      },
+      {
+        "icon": "award",
+        "title": "Global Sourcing",
+        "description": "Flexible supply options"
+      }
+    ]
   },
   "faqTitle": "Frequently Asked Questions",
   "faq": [
