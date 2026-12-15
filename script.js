@@ -1,15 +1,29 @@
 document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.classList.add('js');
 
-    // Mobile menu toggle
+    // Mobile menu toggle & move .top-actions into nav on mobile
     const menuBtn = document.querySelector('.menu');
     const nav = document.querySelector('nav');
+    const topEl = document.querySelector('.top');
+    const topActions = document.querySelector('.top-actions');
     if (menuBtn && nav) {
         menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
     }
+    if (topEl && topActions && nav) {
+        const mq = window.matchMedia('(max-width: 650px)');
+        const syncActionsPosition = (e) => {
+            if (e.matches) {
+                nav.appendChild(topActions);
+            } else {
+                topEl.insertBefore(topActions, menuBtn || null);
+            }
+        };
+        syncActionsPosition(mq);
+        mq.addEventListener('change', syncActionsPosition);
+    }
 
     const langSwitch = document.getElementById('lang-switch');
-    const quoteBtn = document.querySelector('.top .quote');
+    const quoteBtn = document.querySelector('.quote');
 
     function setupQuoteTooltip(data) {
         if (!quoteBtn) return;
@@ -76,6 +90,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     ? `<a href="#home">${item}</a>`
                     : `<a href="${item.href}">${item.label}</a>`
             ).join('');
+            if (topActions && window.innerWidth <= 650) {
+                navEl.appendChild(topActions);
+            }
         }
 
         const heroEl = document.querySelector('.hero');

@@ -44,7 +44,7 @@ header {
 }
 
 .logo {
-    width: min(340px, 65vw)
+    width: min(256px, 65vw)
 }
 
 .tag {
@@ -803,5 +803,84 @@ footer {
     .footer-wrap {
         grid-template-columns: 1fr;
         gap: 28px;
+    }
+}
+
+/* --- Mobile Header Responsiveness --- */
+@media (max-width: 650px) {
+    .top {
+        padding: 8px 14px;
+        gap: 8px;
+    }
+
+    .logo {
+        width: auto;
+        height: 36px;
+        max-width: 145px;
+        object-fit: contain;
+    }
+
+    .top-actions {
+        margin-left: auto;
+        gap: 6px;
+    }
+
+    .lang-switch {
+        height: 34px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+
+    .menu {
+        height: 34px;
+        padding: 0 10px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 420px) {
+    .logo {
+        height: 36px;
+
+    }
+}
+
+@media (max-width: 650px) {
+    nav .top-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 5%;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        margin-left: 0;
+    }
+
+    nav .top-actions .quote {
+        display: inline-flex;
+        flex: 1;
+        justify-content: center;
+        padding: 8px;
+        color: #10274a;
+        white-space: nowrap;
+    }
+
+    nav .top-actions .lang-switch {
+        height: 38px;
+        text-align: center;
+
+    }
+}
+
+@media (max-width: 650px) {
+    nav .top-actions .quote-wrap {
+        flex: 1;
+        display: flex;
+    }
+
+    nav .top-actions .quote {
+        width: 100%;
+        justify-content: center;
     }
 }
